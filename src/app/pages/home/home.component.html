@@ -1,0 +1,46 @@
+<div class="home-container">
+  <h2>Objave</h2>
+
+ <ng-select
+    [items]="tags"
+    placeholder="Tagovi"
+    [(ngModel)]="selectedTag"
+  >
+  </ng-select>
+  
+  <table *ngIf="!loading && posts.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Body</th>
+        <th>Tags</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr 
+        *ngFor="let post of posts" 
+        (click)="selectPost(post)"
+        [class.tagged]="hasSelectedTag(post)"
+      >
+        <td>{{ post.id }}</td>
+        <td>{{ post.title }}</td>
+        <td>{{ post.body }}</td>
+        <td>{{ post.tags.join(', ') }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="!loading && posts.length === 0">No posts found.</div>
+
+  <div class="pagination">
+    <button
+      *ngFor="let p of totalPages()"
+      (click)="changePage(p)"
+      [class.active]="page === p"
+    >
+      {{ p }}
+    </button>
+  </div>
+</div>

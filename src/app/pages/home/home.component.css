@@ -1,0 +1,46 @@
+.home-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+.search-input {
+  padding: 8px 10px;
+  margin-bottom: 15px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+table {
+
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.pagination {
+  text-align: center;
+}
+
+.tagged {
+  background-color: #ff0000; 
+}
+.pagination button {
+  padding: 6px 12px;
+  margin: 0 3px;
+  border-radius: 5px;
+  border: none;
+  background-color: #6366f1;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
